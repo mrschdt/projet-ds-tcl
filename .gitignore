@@ -1,0 +1,28 @@
+# Données : trop volumineuses pour GitHub, chacun les garde en local (voir data/README.md)
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+outputs_cleaned/
+
+# Environnements Python
+.venv/
+venv/
+Venv*/
+env/
+
+# Python
+__pycache__/
+*.pyc
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Fichiers système
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Éditeurs
+.vscode/
+.idea/
