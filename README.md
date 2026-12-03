@@ -9,7 +9,7 @@ Objectif : regrouper les stations de tramway lyonnaises selon la forme de leur p
 | Lot | Responsable | Notebook | Partie du rapport |
 |---|---|---|---|
 | 1. Données et préparation | | `01_preparation_donnees.ipynb` | Data and assumptions |
-| 2. Analyse exploratoire | | `02_analyse_exploratoire.ipynb` | Exploratory Data Analysis and Feature Construction |
+| 2. Analyse exploratoire | Younick | `02_analyse_exploratoire.ipynb` | Exploratory Data Analysis and Feature Construction |
 | 3. Machine Learning | Marius | `03_clustering.ipynb` | Machine Learning Methods |
 | 4. Évaluation et interprétation | | `04_evaluation.ipynb` | Results, Evaluation, Discussion and Conclusion |
 
