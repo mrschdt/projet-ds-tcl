@@ -39,6 +39,19 @@ __all__ = [
 #: Colour used for the DBSCAN noise label (-1).
 NOISE_COLOR = (0.65, 0.65, 0.65, 1.0)
 
+#: Categorical palette, in a fixed order validated for colour-vision deficiencies
+#: (adjacent pairs). Used for up to eight clusters; beyond that a colormap takes over.
+CATEGORICAL_PALETTE = [
+    "#257de0",  # blue
+    "#f47230",  # orange
+    "#00b894",  # aqua
+    "#f2a600",  # yellow
+    "#ee7fac",  # magenta
+    "#008a17",  # green
+    "#6a4ce2",  # violet
+    "#ec4647",  # red
+]
+
 
 def get_cmap(name: str, n_colors: int | None = None):
     """Return a colormap, optionally resampled to ``n_colors`` discrete colours.
@@ -52,7 +65,7 @@ def get_cmap(name: str, n_colors: int | None = None):
     return cmap.resampled(max(int(n_colors), 1))
 
 
-def cluster_colors(labels, cmap_name: str = "tab20"):
+def cluster_colors(labels, cmap_name: str | None = None):
     """Map cluster labels to colours.
 
     Cluster labels do not have to start at 0 or be contiguous, and the DBSCAN noise
@@ -64,8 +77,10 @@ def cluster_colors(labels, cmap_name: str = "tab20"):
     ----------
     labels : array-like
         Cluster labels.
-    cmap_name : str, default="tab20"
-        Name of a qualitative Matplotlib colormap.
+    cmap_name : str, optional
+        Name of a qualitative Matplotlib colormap. By default the clusters take the
+        colours of ``CATEGORICAL_PALETTE`` in order, and ``"tab20"`` is used only when
+        there are more clusters than palette colours.
 
     Returns
     -------
@@ -77,8 +92,11 @@ def cluster_colors(labels, cmap_name: str = "tab20"):
     labels = np.asarray(labels)
     unique_labels = sorted({int(value) for value in labels.tolist()})
     real_labels = [value for value in unique_labels if value != -1]
-    base = get_cmap(cmap_name, len(real_labels))
-    color_of = {label: base(index) for index, label in enumerate(real_labels)}
+    if cmap_name is None and len(real_labels) <= len(CATEGORICAL_PALETTE):
+        color_of = {label: to_rgba(CATEGORICAL_PALETTE[index]) for index, label in enumerate(real_labels)}
+    else:
+        base = get_cmap(cmap_name or "tab20", len(real_labels))
+        color_of = {label: base(index) for index, label in enumerate(real_labels)}
     if -1 in unique_labels:
         color_of[-1] = NOISE_COLOR
     return color_of, unique_labels

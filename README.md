@@ -50,7 +50,7 @@ requirements.txt
 |---|---|---|
 | 01 | `data/raw/validation_individuelle/` | `data/processed/tramway_clean.csv`, `data/processed/tramway_stations.csv` |
 | 02 | `tramway_clean.csv` | `data/processed/profils_journaliers_semaine.csv` |
-| 03 | `profils_journaliers_semaine.csv`, `tramway_stations.csv` | étiquettes des clusters dans `results/` |
+| 03 | `profils_journaliers_semaine.csv`, `tramway_stations.csv` | `results/clustering_labels.csv` (étiquettes de chaque station pour chaque configuration), `results/clustering_configurations.csv` (indices de qualité) |
 | 04 | sorties du 03 | tableaux de comparaison, figures |
 
 `data/processed/` n'est pas versionné : chacun le régénère en exécutant les notebooks dans l'ordre. Le notebook 01 charge aussi le fichier bus (environ 500 Mo), ce qui prend quelques minutes.
