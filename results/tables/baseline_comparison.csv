@@ -1,0 +1,5 @@
+,silhouette_1_minus_r,ari_vs_kmeans,cluster_sizes,median_validations_per_cluster
+baseline_rule_k3,0.196,0.591,72 / 72 / 73,"65,593 / 64,164 / 68,475"
+baseline_raw_volume_k3,-0.177,0.018,12 / 53 / 152,"454,668 / 163,490 / 42,736"
+kmeans_k3,0.301,1.0,53 / 94 / 70,"72,066 / 60,034 / 73,042"
+ward_k3,0.266,0.628,38 / 112 / 67,"66,555 / 66,470 / 61,744"
